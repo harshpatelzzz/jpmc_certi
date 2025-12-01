@@ -11,7 +11,8 @@ public class FileLoader {
         try {
             InputStream inputStream = this.getClass().getResourceAsStream(path);
             String fileText = IOUtils.toString(inputStream, "UTF-8");
-            return fileText.split(System.lineSeparator());
+            // Handle both Windows and Unix line endings
+            return fileText.split("\\r?\\n");
         } catch (Exception e) {
             return null;
         }

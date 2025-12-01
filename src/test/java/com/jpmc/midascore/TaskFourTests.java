@@ -23,6 +23,9 @@ public class TaskFourTests {
     @Autowired
     private FileLoader fileLoader;
 
+    @Autowired
+    private WilburBalanceChecker wilburBalanceChecker;
+
     @Test
     void task_four_verifier() throws InterruptedException {
         userPopulator.populate();
@@ -30,8 +33,10 @@ public class TaskFourTests {
         for (String transactionLine : transactionLines) {
             kafkaProducer.send(transactionLine);
         }
-        Thread.sleep(2000);
+        Thread.sleep(3000);
 
+        // Log wilbur's balance after all transactions are processed
+        wilburBalanceChecker.logWilburBalance();
 
         logger.info("----------------------------------------------------------");
         logger.info("----------------------------------------------------------");

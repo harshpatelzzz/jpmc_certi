@@ -23,6 +23,9 @@ public class TaskThreeTests {
     @Autowired
     private FileLoader fileLoader;
 
+    @Autowired
+    private WaldorfBalanceChecker waldorfBalanceChecker;
+
     @Test
     void task_three_verifier() throws InterruptedException {
         userPopulator.populate();
@@ -30,8 +33,10 @@ public class TaskThreeTests {
         for (String transactionLine : transactionLines) {
             kafkaProducer.send(transactionLine);
         }
-        Thread.sleep(2000);
+        Thread.sleep(3000);
 
+        // Log waldorf's balance after all transactions are processed
+        waldorfBalanceChecker.logWaldorfBalance();
 
         logger.info("----------------------------------------------------------");
         logger.info("----------------------------------------------------------");
